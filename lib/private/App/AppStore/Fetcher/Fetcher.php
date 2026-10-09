@@ -58,7 +58,8 @@ abstract class Fetcher {
 	 * @return array
 	 */
 	protected function fetch($ETag, $content) {
-		$appstoreenabled = $this->config->getSystemValueBool('appstoreenabled', true);
+		// db5D Sovereign Core: Upstream app store disabled by default
+		$appstoreenabled = $this->config->getSystemValueBool('appstoreenabled', false);
 		if ((int)$this->config->getAppValue('settings', 'appstore-fetcher-lastFailure', '0') > time() - self::RETRY_AFTER_FAILURE_SECONDS) {
 			return [];
 		}
@@ -120,7 +121,8 @@ abstract class Fetcher {
 	 * @return array
 	 */
 	public function get($allowUnstable = false) {
-		$appstoreenabled = $this->config->getSystemValueBool('appstoreenabled', true);
+		// db5D Sovereign Core: Upstream app store disabled by default
+		$appstoreenabled = $this->config->getSystemValueBool('appstoreenabled', false);
 		$internetavailable = $this->config->getSystemValueBool('has_internet_connection', true);
 		$isDefaultAppStore = $this->config->getSystemValueString('appstoreurl', self::APP_STORE_URL) === self::APP_STORE_URL;
 

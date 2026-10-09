@@ -35,6 +35,12 @@ class VersionCheck {
 	 * @return array|bool
 	 */
 	public function check() {
+		// db5D Sovereign Core: Upstream update checks disabled by default
+		$updaterUrl = $this->config->getSystemValueString('updater.server.url', '');
+		if (empty($updaterUrl) || !$this->config->getSystemValueBool('check_for_updates', false)) {
+			return false;
+		}
+
 		// If this server is set to have no internet connection this is all not needed
 		if (!$this->config->getSystemValueBool('has_internet_connection', true)) {
 			return false;

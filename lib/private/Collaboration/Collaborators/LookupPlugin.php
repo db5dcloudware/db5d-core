@@ -44,7 +44,8 @@ class LookupPlugin implements ISearchPlugin {
 			return false;
 		}
 
-		$lookupServerUrl = $this->config->getSystemValueString('lookup_server', 'https://lookup.nextcloud.com');
+		// db5D Sovereign Core: External lookup server disabled by default
+		$lookupServerUrl = $this->config->getSystemValueString('lookup_server', '');
 		if (empty($lookupServerUrl)) {
 			return false;
 		}
