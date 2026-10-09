@@ -4,3 +4,7 @@ config/config.php
 .DS_Store
 .idea/
 .vscode/
+compile-css.sh
+dev-*
+*dev-toolbar*
+node_modules/

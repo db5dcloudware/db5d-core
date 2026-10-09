@@ -91,5 +91,6 @@ p($theme->getTitle());
 			<?php print_unescaped($_['content']); ?>
 		</div>
 		<div id="profiler-toolbar"></div>
+		<?php if (file_exists(__DIR__ . '/layout.dev-toolbar.php')) { include __DIR__ . '/layout.dev-toolbar.php'; } ?>
 	</body>
 </html>
