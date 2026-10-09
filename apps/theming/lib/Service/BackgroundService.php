@@ -26,8 +26,8 @@ use OCP\PreConditionNotMetException;
 use RuntimeException;
 
 class BackgroundService {
-	public const DEFAULT_COLOR = '#00679e';
-	public const DEFAULT_BACKGROUND_COLOR = '#00679e';
+	public const DEFAULT_COLOR = '#ffb814';
+	public const DEFAULT_BACKGROUND_COLOR = '#294145';
 
 	/**
 	 * One of our shipped background images is used
@@ -46,7 +46,7 @@ class BackgroundService {
 	 */
 	public const BACKGROUND_COLOR = 'color';
 
-	public const DEFAULT_BACKGROUND_IMAGE = 'jenna-kim-the-globe.webp';
+	public const DEFAULT_BACKGROUND_IMAGE = 'background.jpg';
 
 	/**
 	 * 'attribution': Name, artist and license
@@ -56,6 +56,21 @@ class BackgroundService {
 	 * 'primary_color': Recommended primary color for this theme / image
 	 */
 	public const SHIPPED_BACKGROUNDS = [
+		'background.jpg' => [
+			'attribution' => 'db5D Sovereign Cloud (db5d.com)',
+			'description' => 'White blue fantastic 3D cloudscape',
+			'attribution_url' => 'https://db5d.com',
+			'dark_variant' => 'bg-splash-1.jpg',
+			'background_color' => self::DEFAULT_BACKGROUND_COLOR,
+			'primary_color' => self::DEFAULT_COLOR,
+		],
+		'bg-splash-1.jpg' => [
+			'attribution' => 'db5D Sovereign Architecture (db5d.com)',
+			'description' => 'db5D Sovereign Architectural Horizon',
+			'attribution_url' => 'https://db5d.com',
+			'background_color' => '#140000',
+			'primary_color' => '#ffb814',
+		],
 		'jenna-kim-the-globe.webp' => [
 			'attribution' => 'Globe (Jenna Kim - Nextcloud GmbH, CC-BY-SA-4.0)',
 			'description' => 'Background picture of white clouds on in front of a blue sky',

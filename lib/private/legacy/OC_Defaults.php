@@ -46,8 +46,8 @@ class OC_Defaults {
 		$this->defaultDocBaseUrl = 'https://db5d.com/manual';
 		$this->defaultSlogan = 'Sovereign cloud computing, uncompromised privacy';
 		$this->defaultDocVersion = $serverVersion->getMajorVersion(); // used to generate doc links
-		$this->defaultColorBackground = '#0f172a';
-		$this->defaultColorPrimary = '#0284c7';
+		$this->defaultColorBackground = '#294145';
+		$this->defaultColorPrimary = '#ffb814';
 		$this->defaultTextColorPrimary = '#ffffff';
 		$this->defaultProductName = 'db5D Cloud Console';
 
