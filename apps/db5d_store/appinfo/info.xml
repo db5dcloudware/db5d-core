@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>db5d_store</id>
+    <name>App Arsenal</name>
+    <summary>Certified Applications Catalog for db5D Cloud</summary>
+    <description>Curated and tested Nextcloud applications certified for optimal performance on your db5D Cloud vessel.</description>
+    <version>1.0.6</version>
+    <licence>agpl</licence>
+    <author>db5D Fleet Command</author>
+    <category>tools</category>
+    <dependencies>
+        <nextcloud min-version="28" max-version="35" />
+    </dependencies>
+    <namespace>Db5dStore</namespace>
+    <navigations>
+        <navigation>
+            <id>db5d_store</id>
+            <name>App Arsenal</name>
+            <route>db5d_store.page.index</route>
+            <icon>app.svg</icon>
+            <order>5</order>
+        </navigation>
+    </navigations>
+</info>
