@@ -8,3 +8,4 @@ compile-css.sh
 dev-*
 *dev-toolbar*
 node_modules/
+tmp/
