@@ -34,7 +34,7 @@ Keep your files automatically synchronized between your local computer and your 
 
 ---
 
-### 🛠️ "Save Us From Support": Desktop Client Quick Start by OS
+### 🛠️ Desktop Client Quick-Start & Troubleshooting by OS
 
 #### 🍎 macOS (Important: The Menu Bar Behavior)
 On macOS, the desktop client works seamlessly, but its interface behavior is unique and often confuses first-time Mac users:
@@ -103,6 +103,32 @@ Access all your documents, photos, and files on the go, and automatically back u
 
 #### Pro Tip: Automatic Camera Upload
 In the mobile app, tap **Settings ➔ Auto Upload (Camera Upload)** and toggle it **ON**. Every photo and video you capture on your phone will automatically upload directly to your private server in original resolution over Wi-Fi or cellular.
+
+---
+
+## 📚 Documentation & Self-Help Resources
+
+Please refer to the official app documentation and community forums for troubleshooting and how-to guides if you need further assistance before opening a support ticket:
+
+* 💻 **Nextcloud® Desktop Client Manual**:  
+  Comprehensive walkthroughs on folder syncing, virtual files, selective syncing, and bandwidth controls:  
+  👉 [**Desktop Client User Documentation**](https://docs.nextcloud.com/desktop/latest/)
+
+* 📞 **Nextcloud® Talk User Manual**:  
+  Guides on group calls, screen sharing, permission management, and room moderation:  
+  👉 [**Talk User Documentation**](https://docs.nextcloud.com/server/latest/user_manual/en/talk/index.html)
+
+* 📱 **Nextcloud® Mobile & Web Files Guide**:  
+  Instructions on auto camera upload, document scanning, offline access, and file versioning:  
+  👉 [**Files User Documentation**](https://docs.nextcloud.com/server/latest/user_manual/en/files/index.html)
+
+* 💬 **Nextcloud® Community Help Forums**:  
+  Search hundreds of thousands of solved questions, device-specific setups, and community solutions:  
+  👉 [**Nextcloud Community Help Forum (help.nextcloud.com)**](https://help.nextcloud.com/)
+
+* 🌐 **db5D Mothership Knowledge Base & Server Manual**:  
+  Server administration, provisioning commands, security hardening, and fleet management:  
+  👉 [**db5D Manual & Knowledge Base (db5d.com/manual)**](https://db5d.com/manual)
 
 ---
 
