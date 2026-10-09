@@ -43,7 +43,8 @@ class OC_Defaults {
 		$this->defaultiTunesAppId = $config->getSystemValue('customclient_ios_appid', '1125420102');
 		$this->defaultAndroidClientUrl = $config->getSystemValue('customclient_android', 'https://play.google.com/store/apps/details?id=com.nextcloud.client');
 		$this->defaultFDroidClientUrl = $config->getSystemValue('customclient_fdroid', 'https://f-droid.org/packages/com.nextcloud.client/');
-		$this->defaultDocBaseUrl = 'https://docs.nextcloud.com';
+		$this->defaultDocBaseUrl = 'https://db5d.com/manual';
+		$this->defaultSlogan = 'Sovereign cloud computing, uncompromised privacy';
 		$this->defaultDocVersion = $serverVersion->getMajorVersion(); // used to generate doc links
 		$this->defaultColorBackground = '#0f172a';
 		$this->defaultColorPrimary = '#0284c7';
@@ -214,7 +215,7 @@ class OC_Defaults {
 		} else {
 			if ($this->defaultSlogan === null) {
 				$l10n = \OC::$server->getL10N('lib', $lang);
-				$this->defaultSlogan = $l10n->t('a safe home for all your data');
+				$this->defaultSlogan = 'Sovereign cloud computing, uncompromised privacy';
 			}
 			return $this->defaultSlogan;
 		}
