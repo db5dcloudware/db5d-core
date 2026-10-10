@@ -452,8 +452,9 @@ class ThemingController extends Controller {
 			}
 
 			$info = $this->appManager->getAppInfo($app, false, $this->l10n->getLanguageCode());
-			$name = $info['name'] . ' - ' . $this->themingDefaults->getName();
-			$shortName = $info['name'];
+			$appName = ($app === 'spreed') ? 'db5D Talk' : $info['name'];
+			$name = $appName . ' - ' . $this->themingDefaults->getName();
+			$shortName = $appName;
 			if (str_contains($this->request->getRequestUri(), '/index.php/')) {
 				$startUrl = $this->urlGenerator->getBaseUrl() . '/index.php/apps/' . $app . '/';
 			} else {
