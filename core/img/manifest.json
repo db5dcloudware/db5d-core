@@ -1,5 +1,6 @@
 {
-	"name": "Nextcloud",
+	"name": "db5D Cloud Console",
+	"short_name": "db5D",
 	"start_url": "../../",
 	"icons": [{
 		"src": "favicon-touch.png",
