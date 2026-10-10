@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>connect_devices</id>
+    <name>Connect Devices &amp; Sync</name>
+    <summary>Pair your mobile and desktop devices with your private cloud vessel</summary>
+    <description>Sovereign client pairing suite with real-time QR codes and direct desktop downloads for db5D Talk, db5D Drive, and db5D Notes.</description>
+    <version>1.0.0</version>
+    <licence>agpl</licence>
+    <author>db5D Fleet Command</author>
+    <category>tools</category>
+    <dependencies>
+        <nextcloud min-version="28" max-version="35" />
+    </dependencies>
+    <namespace>ConnectDevices</namespace>
+    <navigations>
+        <navigation>
+            <id>connect_devices</id>
+            <name>Connect Devices &amp; Sync</name>
+            <route>connect_devices.page.index</route>
+            <icon>devices.svg</icon>
+            <order>6</order>
+        </navigation>
+    </navigations>
+</info>

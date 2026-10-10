@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  - SPDX-FileCopyrightText: 2016-2024 Nextcloud GmbH and Nextcloud contributors
+  - SPDX-FileCopyrightText: 2013 Bernhard Posselt nukeawhale@gmail.com
+  - SPDX-License-Identifier: AGPL-3.0-or-later
+-->
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+	<id>notes</id>
+	<name>db5D Notes</name>
+	<summary>Sovereign encrypted distraction-free notes and writing</summary>
+	<description><![CDATA[
+The db5D Notes app is a distraction free notes taking app for db5D Sovereign Cloud. It provides categories for better organization and supports formatting using Markdown syntax. Notes are saved as files in your cloud vessel, so you can view and edit them with every client.]]></description>
+	<version>5.0.2</version>
+	<licence>agpl</licence>
+	<author>Kristof Hamann</author>
+	<author>Bernhard Posselt</author>
+	<author>Hendrik Leppelsack</author>
+	<author>Jan-Christoph Borchardt</author>
+	<namespace>Notes</namespace>
+	<category>office</category>
+	<category>organization</category>
+	<category>tools</category>
+	<website>https://db5d.com</website>
+	<bugs>https://db5d.com</bugs>
+	<repository type="git">https://github.com/nextcloud/notes.git</repository>
+	<screenshot small-thumbnail="https://raw.githubusercontent.com/nextcloud/screenshots/master/apps/Notes/notes-thumbnail.jpg">https://raw.githubusercontent.com/nextcloud/screenshots/master/apps/Notes/notes.png</screenshot>
+	<dependencies>
+		<php min-version="8.1" max-version="8.4"/>
+		<nextcloud min-version="30" max-version="32"/>
+	</dependencies>
+	<repair-steps>
+		<post-migration>
+			<step>OCA\Notes\Migration\Cleanup</step>
+			<step>OCA\Notes\Migration\EditorHint</step>
+		</post-migration>
+	</repair-steps>
+
+	<navigations>
+		<navigation>
+			<id>notes</id>
+			<name>db5D Notes</name>
+			<route>notes.page.index</route>
+			<icon>notes.svg</icon>
+			<order>10</order>
+		</navigation>
+	</navigations>
+</info>
