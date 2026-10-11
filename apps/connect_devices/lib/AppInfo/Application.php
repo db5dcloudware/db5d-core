@@ -6,11 +6,11 @@ namespace OCA\ConnectDevices\AppInfo;
 
 use OCA\ConnectDevices\Dashboard\DevicesWidget;
 use OCP\AppFramework\App;
-use OCP\AppFramework\Bootstrap\IBootstrapContext;
-use OCP\AppFramework\Bootstrap\IBootstrapper;
+use OCP\AppFramework\Bootstrap\IBootContext;
+use OCP\AppFramework\Bootstrap\IBootstrap;
 use OCP\AppFramework\Bootstrap\IRegistrationContext;
 
-class Application extends App implements IBootstrapper {
+class Application extends App implements IBootstrap {
     public const APP_ID = 'connect_devices';
 
     public function __construct(array $urlParams = []) {
@@ -21,6 +21,6 @@ class Application extends App implements IBootstrapper {
         $context->registerDashboardWidget(DevicesWidget::class);
     }
 
-    public function boot(IBootstrapContext $context): void {
+    public function boot(IBootContext $context): void {
     }
 }
