@@ -17,6 +17,21 @@ When configuring any client app below, enter these credentials:
 
 ---
 
+## 📷 Sovereign Instant QR Scan Grid
+
+Point your smartphone camera directly at these QR codes on your monitor to pair devices or install sovereign Progressive Web Apps (PWA) with zero app store gatekeepers:
+
+| 📱 db5D Talk (Voice & Video) | ⚡ Connect Devices Arsenal | 📝 db5D Notes (Tactical Notes) |
+| :---: | :---: | :---: |
+| ![db5D Talk QR](Photos/qr-talk.png) | ![Device Arsenal QR](Photos/qr-sync-hub.png) | ![db5D Notes QR](Photos/qr-notes.png) |
+| [**Launch Talk PWA ↗**](/apps/spreed/) | [**Open Device Arsenal ↗**](/apps/connect_devices/) | [**Launch Notes PWA ↗**](/apps/notes/) |
+
+> **📲 How to Install as an App from QR Code:**
+> * **🍎 iPhone (Safari):** Scan QR ➔ Open page ➔ Tap **Share** (box with arrow) ➔ Tap **"Add to Home Screen"**.
+> * **🤖 Android (Chrome):** Scan QR ➔ Open page ➔ Tap prompt or three dots ➔ Tap **"Install db5D Talk"**.
+
+---
+
 ## 💻 1. Desktop File Sync Clients (Windows, Mac, Linux)
 
 Keep your files automatically synchronized between your local computer and your sovereign db5D cloud vessel. Files edited locally upload immediately, and files added in the web console sync down to your workstation.
@@ -67,11 +82,15 @@ On macOS, the desktop client works seamlessly, but its interface behavior is uni
 
 ---
 
-## 📞 2. Nextcloud® Talk (Voice, Video & Secure Chat)
+## 📞 2. db5D Talk & Nextcloud® Talk (Voice, Video & Secure Chat)
 
 Conduct encrypted 1-on-1 audio/video calls, host group video conferences, share screens, and exchange real-time instant messages from your smartphone.
 
-### Official Mobile Talk Downloads
+### ⚡ Recommended Sovereign Option: db5D Talk (Zero-Install PWA)
+Scan the QR code above or visit [`/apps/spreed/`](/apps/spreed/) in your mobile browser. Add it to your home screen for instantaneous, high-performance WebRTC voice and video calls directly through your vessel's High Performance Backend (HPB).
+
+### Official Mobile App Store Downloads (Alternative)
+For Apple CallKit and Android system ringtone integration:
 
 * 🍏 **Apple iOS (iPhone & iPad)**:  
   👉 [**Download Nextcloud® Talk on the App Store**](https://apps.apple.com/app/nextcloud-talk/id1296825574)
@@ -80,7 +99,7 @@ Conduct encrypted 1-on-1 audio/video calls, host group video conferences, share 
 * 🛡️ **Android (F-Droid / Open Source)**:  
   👉 [**Get Nextcloud® Talk on F-Droid**](https://f-droid.org/packages/com.nextcloud.talk2/)
 
-#### How to Connect:
+#### How to Connect Native Apps:
 1. Open the Talk app and tap **Login**.
 2. Enter your server address: `https://beta.cloudware.live` *(or your custom vessel domain)*.
 3. Tap **Log in**, enter your username and password, and approve access.
