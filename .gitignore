@@ -9,3 +9,6 @@ dev-*
 *dev-toolbar*
 node_modules/
 tmp/
+.env
+.env.*
+!.env.example
