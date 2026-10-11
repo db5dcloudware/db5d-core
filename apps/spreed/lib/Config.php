@@ -108,8 +108,7 @@ class Config {
 	 * Determine if Talk federation is enabled on this instance
 	 */
 	public function isFederationEnabled(): bool {
-		// TODO: Set to default true once implementation is complete
-		return $this->config->getAppValue('spreed', 'federation_enabled', 'no') === 'yes';
+		return $this->config->getAppValue('spreed', 'federation_enabled', 'yes') === 'yes';
 	}
 
 	public function isFederationEnabledForUserId(IUser $user): bool {
