@@ -76,6 +76,7 @@ p($theme->getTitle());
 			</div>
 
 			<div class="header-end">
+				<?php if (file_exists(__DIR__ . '/layout.db5d-bandwidth.php')) { include __DIR__ . '/layout.db5d-bandwidth.php'; } ?>
 				<div id="unified-search"></div>
 				<div id="notifications"></div>
 				<div id="contactsmenu"></div>

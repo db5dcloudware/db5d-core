@@ -367,4 +367,75 @@ class PageController extends Controller {
 
         return new JSONResponse(['status' => 'error', 'message' => 'Invalid action.'], 400);
     }
+
+    /**
+     * 📡 Admin-Only Live Bandwidth & Talk HPB Telemetry Endpoint
+     *
+     * Reads Sentinel's atomic snapshot (/run/db5d_bandwidth_live.json or /tmp/db5d_bandwidth_live.json)
+     * and enriches it with zero-overhead live kernel NIC counters (/sys/class/net/<iface>/statistics/*)
+     * so both Web/PWA and db5D Talk Desktop (Electron) can compute real-time Mbps without DB or disk writes.
+     */
+    #[NoCSRFRequired]
+    public function bandwidth(): JSONResponse {
+        $user = $this->userSession->getUser();
+        if (!$user || !$this->groupManager->isAdmin($user->getUID())) {
+            return new JSONResponse(['available' => false, 'error' => 'Admin access required'], 403);
+        }
+
+        $snapshotPath = '/run/db5d_bandwidth_live.json';
+        if (!is_readable($snapshotPath)) {
+            $snapshotPath = '/tmp/db5d_bandwidth_live.json';
+        }
+
+        if (!is_readable($snapshotPath)) {
+            $resp = new JSONResponse(['available' => false]);
+            $resp->addHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+            return $resp;
+        }
+
+        $raw = @file_get_contents($snapshotPath);
+        $data = is_string($raw) ? json_decode($raw, true) : null;
+        if (!is_array($data)) {
+            $resp = new JSONResponse(['available' => false]);
+            $resp->addHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+            return $resp;
+        }
+
+        $iface = (string) ($data['iface'] ?? '');
+        $liveRx = isset($data['rx_bytes']) ? (int) $data['rx_bytes'] : 0;
+        $liveTx = isset($data['tx_bytes']) ? (int) $data['tx_bytes'] : 0;
+        $liveKernel = false;
+
+        if ($iface !== '' && preg_match('/^[a-zA-Z0-9._-]+$/', $iface)) {
+            $rxFile = "/sys/class/net/{$iface}/statistics/rx_bytes";
+            $txFile = "/sys/class/net/{$iface}/statistics/tx_bytes";
+            if (is_readable($rxFile) && is_readable($txFile)) {
+                $rxVal = trim((string) @file_get_contents($rxFile));
+                $txVal = trim((string) @file_get_contents($txFile));
+                if (ctype_digit($rxVal) && ctype_digit($txVal)) {
+                    $liveRx = (int) $rxVal;
+                    $liveTx = (int) $txVal;
+                    $liveKernel = true;
+                }
+            }
+        }
+
+        $payload = [
+            'available'   => true,
+            'now_ms'      => (int) round(microtime(true) * 1000),
+            'updated_at'  => (int) ($data['updated_at'] ?? 0),
+            'iface'       => $iface,
+            'live_kernel' => $liveKernel,
+            'rx_bytes'    => $liveRx,
+            'tx_bytes'    => $liveTx,
+            'rx_mbps'     => (float) ($data['rx_mbps'] ?? 0.0),
+            'tx_mbps'     => (float) ($data['tx_mbps'] ?? 0.0),
+            'umbrella'    => is_array($data['umbrella'] ?? null) ? $data['umbrella'] : null,
+            'cycle'       => is_array($data['cycle'] ?? null) ? $data['cycle'] : null,
+        ];
+
+        $resp = new JSONResponse($payload);
+        $resp->addHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        return $resp;
+    }
 }
