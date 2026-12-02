@@ -41,6 +41,8 @@ class PageController extends Controller {
             'userDisplayName' => $this->userSession->getUser()?->getDisplayName() ?? 'Operator',
             'talkWindowsUrl' => 'https://db5d.com/dist/clients/db5D.Talk-windows-x64.zip',
             'talkLinuxUrl' => 'https://db5d.com/dist/clients/db5D.Talk-linux-x64.zip',
+            'driveAndroidApkUrl' => 'https://db5d.com/dist/clients/db5D-Drive-android.apk',
+            'driveAndroidShaUrl' => 'https://db5d.com/dist/clients/db5D-Drive-android.apk.sha256',
             'driveWindowsUrl' => 'https://github.com/nextcloud-releases/desktop/releases/latest',
             'driveMacUrl' => 'https://github.com/nextcloud-releases/desktop/releases/latest',
             'driveLinuxUrl' => 'https://github.com/nextcloud-releases/desktop/releases/latest',

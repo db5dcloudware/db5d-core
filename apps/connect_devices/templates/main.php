@@ -6,6 +6,8 @@ $notesUrl = $_['notesUrl'] ?? '';
 $userDisplayName = $_['userDisplayName'] ?? 'Operator';
 $talkWindowsUrl = $_['talkWindowsUrl'] ?? '';
 $talkLinuxUrl = $_['talkLinuxUrl'] ?? '';
+$driveAndroidApkUrl = $_['driveAndroidApkUrl'] ?? 'https://db5d.com/dist/clients/db5D-Drive-android.apk';
+$driveAndroidShaUrl = $_['driveAndroidShaUrl'] ?? 'https://db5d.com/dist/clients/db5D-Drive-android.apk.sha256';
 $driveWindowsUrl = $_['driveWindowsUrl'] ?? '';
 $driveMacUrl = $_['driveMacUrl'] ?? '';
 $driveLinuxUrl = $_['driveLinuxUrl'] ?? '';
@@ -186,6 +188,47 @@ $driveLinuxUrl = $_['driveLinuxUrl'] ?? '';
             <div class="card-actions">
                 <a href="<?php p($notesUrl); ?>" class="btn btn-primary" target="_blank" rel="noopener">Open Notes Web App ↗</a>
                 <a href="https://f-droid.org/packages/it.niedermann.owncloud.notes/" class="btn btn-ghost" target="_blank" rel="noopener">F-Droid APK ↗</a>
+            </div>
+        </div>
+
+        <!-- CARD 5: db5D Drive (Alongside Native Android APK for Advanced & Savvy Users) -->
+        <div class="db5d-card">
+            <div class="card-status-strip"></div>
+            <div class="card-header">
+                <div class="card-icon-wrap">
+                    <span class="card-emoji">🤖</span>
+                </div>
+                <div>
+                    <h2 class="card-title">db5D Drive (Android APK)</h2>
+                    <span class="card-badge native-badge">Alongside · Advanced Native Client</span>
+                </div>
+            </div>
+
+            <p class="card-desc">Direct self-signed Android APK (<code>com.db5d.drive</code>) for power &amp; privacy-savvy users — zero Google Play Services. Install alongside the Mobile PWA for full OS-level background sync.</p>
+
+            <div class="desktop-badges">
+                <div class="feature-bullet">📸 Automatic background camera photo &amp; video backup</div>
+                <div class="feature-bullet">📂 True offline folder sync &amp; Android Share-To menu</div>
+                <div class="feature-bullet">🛡️ De-Googled · GrapheneOS &amp; LineageOS compatible</div>
+            </div>
+
+            <div class="download-stack">
+                <a href="<?php p($driveAndroidApkUrl); ?>" class="btn btn-download btn-linux">
+                    <span class="dl-icon">⬇</span>
+                    <div class="dl-text">
+                        <span class="dl-title">Download db5D-Drive.apk</span>
+                        <span class="dl-sub">Signed Sovereign Android Binary (Universal ABI)</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="card-actions">
+                <a href="<?php p($driveAndroidShaUrl); ?>" class="btn btn-ghost" target="_blank" rel="noopener">Verify SHA-256 ↗</a>
+                <button class="btn btn-ghost copy-btn" data-copy="<?php p($baseUrl); ?>">Copy Server URL</button>
+            </div>
+
+            <div class="card-footer-info">
+                Streamed directly from your Mothership release mirror (zero Play Store).
             </div>
         </div>
 

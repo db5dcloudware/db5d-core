@@ -65,6 +65,13 @@ class DevicesWidget implements IAPIWidget {
                 'drive_desktop'
             ),
             new WidgetItem(
+                '🤖 db5D Drive (Android Native APK)',
+                'Direct signed APK for automatic background camera uploads & offline sync',
+                'https://db5d.com/dist/clients/db5D-Drive-android.apk',
+                $this->url->imagePath('core', 'places/folder.svg') ?: '',
+                'drive_android_apk'
+            ),
+            new WidgetItem(
                 '📝 db5D Notes (Mobile & Web)',
                 'Distraction-free Markdown writing with vessel synchronization',
                 $notesUrl,
