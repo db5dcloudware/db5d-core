@@ -67,5 +67,10 @@ p($theme->getTitle());
 				<?php print_unescaped($longFooter); ?>
 			</p>
 		</footer>
+		<footer class="guest-box">
+			<p class="info">
+				<a href="https://github.com/db5dcloudware/db5d-core" target="_blank" rel="noopener noreferrer">Source Code (AGPLv3)</a>
+			</p>
+		</footer>
 	</body>
 </html>
